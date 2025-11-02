@@ -1,0 +1,205 @@
+2025-11-02 16:06:40 | DEBUG    | data.data_loader | Raw API data:      close            datetime exchange_code   high    low   open stock_code  volume
+0    12.21 2025-10-28 09:15:00           NSE  12.23  10.71  11.86     INDVIX       0
+1    12.23 2025-10-28 09:16:00           NSE  12.24  12.16  12.21     INDVIX       0
+2    12.18 2025-10-28 09:17:00           NSE  12.24  12.17  12.24     INDVIX       0
+3    12.31 2025-10-28 09:18:00           NSE  12.35  12.17  12.18     INDVIX       0
+4    12.42 2025-10-28 09:19:00           NSE  12.42  12.32  12.32     INDVIX       0
+..     ...                 ...           ...    ...    ...    ...        ...     ...
+753  11.96 2025-10-29 15:25:00           NSE  11.96  11.96  11.96     INDVIX       0
+754  11.97 2025-10-29 15:26:00           NSE  11.97  11.96  11.96     INDVIX       0
+755  11.96 2025-10-29 15:27:00           NSE  11.97  11.95  11.97     INDVIX       0
+756  12.03 2025-10-29 15:28:00           NSE  12.04  11.96  11.96     INDVIX       0
+757  11.98 2025-10-29 15:29:00           NSE  12.03  11.98  12.02     INDVIX       0
+
+[758 rows x 8 columns]
+2025-11-02 16:10:11 | DEBUG    | data.data_loader | Raw API data:      close            datetime exchange_code   high    low   open stock_code  volume
+0    12.21 2025-10-28 09:15:00           NSE  12.23  10.71  11.86     INDVIX       0
+1    12.23 2025-10-28 09:16:00           NSE  12.24  12.16  12.21     INDVIX       0
+2    12.18 2025-10-28 09:17:00           NSE  12.24  12.17  12.24     INDVIX       0
+3    12.31 2025-10-28 09:18:00           NSE  12.35  12.17  12.18     INDVIX       0
+4    12.42 2025-10-28 09:19:00           NSE  12.42  12.32  12.32     INDVIX       0
+..     ...                 ...           ...    ...    ...    ...        ...     ...
+753  11.96 2025-10-29 15:25:00           NSE  11.96  11.96  11.96     INDVIX       0
+754  11.97 2025-10-29 15:26:00           NSE  11.97  11.96  11.96     INDVIX       0
+755  11.96 2025-10-29 15:27:00           NSE  11.97  11.95  11.97     INDVIX       0
+756  12.03 2025-10-29 15:28:00           NSE  12.04  11.96  11.96     INDVIX       0
+757  11.98 2025-10-29 15:29:00           NSE  12.03  11.98  12.02     INDVIX       0
+
+[758 rows x 8 columns]
+2025-11-02 16:32:21 | INFO     | data.data_loader | Fetching options data | symbol=NIFTY, strike=25800, right=CALL, start=2025-10-28, expiry=2025-10-28, interval=1minute
+2025-11-02 16:32:21 | ERROR    | data.data_loader | ❌ Error fetching options data for NIFTY 25800CALL: time data "2025-10-28" doesn't match format "%d-%m-%Y", at position 0. You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format='ISO8601'` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format='mixed'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.
+Traceback (most recent call last):
+  File "c:\Users\amany\OneDrive\Desktop\python_projects\protected_straddle\data\data_loader.py", line 97, in get_options_data
+    end_date = str((pd.to_datetime(start_date, format="%d-%m-%Y") + timedelta(days=1)).date())
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amany\OneDrive\Desktop\python_projects\protected_straddle\.venv\Lib\site-packages\pandas\core\tools\datetimes.py", line 1106, in to_datetime
+    result = convert_listlike(np.array([arg]), format)[0]
+             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amany\OneDrive\Desktop\python_projects\protected_straddle\.venv\Lib\site-packages\pandas\core\tools\datetimes.py", line 435, in _convert_listlike_datetimes
+    return _array_strptime_with_fallback(arg, name, utc, format, exact, errors)
+  File "C:\Users\amany\OneDrive\Desktop\python_projects\protected_straddle\.venv\Lib\site-packages\pandas\core\tools\datetimes.py", line 469, in _array_strptime_with_fallback
+    result, tz_out = array_strptime(arg, fmt, exact=exact, errors=errors, utc=utc)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/tslibs/strptime.pyx", line 501, in pandas._libs.tslibs.strptime.array_strptime
+  File "pandas/_libs/tslibs/strptime.pyx", line 451, in pandas._libs.tslibs.strptime.array_strptime
+  File "pandas/_libs/tslibs/strptime.pyx", line 583, in pandas._libs.tslibs.strptime._parse_with_format
+ValueError: time data "2025-10-28" doesn't match format "%d-%m-%Y", at position 0. You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format='ISO8601'` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format='mixed'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.
+2025-11-02 16:35:05 | INFO     | data.data_loader | Fetching options data | symbol=NIFTY, strike=25800, right=CALL, start=2025-10-28, expiry=2025-10-28, interval=1minute
+2025-11-02 16:35:05 | DEBUG    | data.data_loader | Calculated end_date: 2025-10-29
+2025-11-02 16:35:07 | INFO     | data.data_loader | ✅ Retrieved 375 rows for NIFTY 25800CALL (1minute, 2025-10-28 → 2025-10-29)
+2025-11-02 19:10:22 | DEBUG    | data.data_loader | Calculated end_date: 2025-10-29
+2025-11-02 19:10:25 | DEBUG    | data.data_loader | Raw API data:      close            datetime exchange_code   high    low   open stock_code  volume
+0    12.21 2025-10-28 09:15:00           NSE  12.23  10.71  11.86     INDVIX       0
+1    12.23 2025-10-28 09:16:00           NSE  12.24  12.16  12.21     INDVIX       0
+2    12.18 2025-10-28 09:17:00           NSE  12.24  12.17  12.24     INDVIX       0
+3    12.31 2025-10-28 09:18:00           NSE  12.35  12.17  12.18     INDVIX       0
+4    12.42 2025-10-28 09:19:00           NSE  12.42  12.32  12.32     INDVIX       0
+..     ...                 ...           ...    ...    ...    ...        ...     ...
+753  11.96 2025-10-29 15:25:00           NSE  11.96  11.96  11.96     INDVIX       0
+754  11.97 2025-10-29 15:26:00           NSE  11.97  11.96  11.96     INDVIX       0
+755  11.96 2025-10-29 15:27:00           NSE  11.97  11.95  11.97     INDVIX       0
+756  12.03 2025-10-29 15:28:00           NSE  12.04  11.96  11.96     INDVIX       0
+757  11.98 2025-10-29 15:29:00           NSE  12.03  11.98  12.02     INDVIX       0
+
+[758 rows x 8 columns]
+2025-11-02 19:45:42 | DEBUG    | data.data_loader | Calculated end_date: 2025-10-29
+2025-11-02 19:45:44 | DEBUG    | data.data_loader | Raw API data:      close            datetime exchange_code   high    low   open stock_code  volume
+0    12.21 2025-10-28 09:15:00           NSE  12.23  10.71  11.86     INDVIX       0
+1    12.23 2025-10-28 09:16:00           NSE  12.24  12.16  12.21     INDVIX       0
+2    12.18 2025-10-28 09:17:00           NSE  12.24  12.17  12.24     INDVIX       0
+3    12.31 2025-10-28 09:18:00           NSE  12.35  12.17  12.18     INDVIX       0
+4    12.42 2025-10-28 09:19:00           NSE  12.42  12.32  12.32     INDVIX       0
+..     ...                 ...           ...    ...    ...    ...        ...     ...
+753  11.96 2025-10-29 15:25:00           NSE  11.96  11.96  11.96     INDVIX       0
+754  11.97 2025-10-29 15:26:00           NSE  11.97  11.96  11.96     INDVIX       0
+755  11.96 2025-10-29 15:27:00           NSE  11.97  11.95  11.97     INDVIX       0
+756  12.03 2025-10-29 15:28:00           NSE  12.04  11.96  11.96     INDVIX       0
+757  11.98 2025-10-29 15:29:00           NSE  12.03  11.98  12.02     INDVIX       0
+
+[758 rows x 8 columns]
+2025-11-02 19:53:48 | DEBUG    | data.data_loader | Calculated end_date: 2025-10-29
+2025-11-02 19:53:50 | DEBUG    | data.data_loader | Raw API data:      close            datetime exchange_code   high    low   open stock_code  volume
+0    12.21 2025-10-28 09:15:00           NSE  12.23  10.71  11.86     INDVIX       0
+1    12.23 2025-10-28 09:16:00           NSE  12.24  12.16  12.21     INDVIX       0
+2    12.18 2025-10-28 09:17:00           NSE  12.24  12.17  12.24     INDVIX       0
+3    12.31 2025-10-28 09:18:00           NSE  12.35  12.17  12.18     INDVIX       0
+4    12.42 2025-10-28 09:19:00           NSE  12.42  12.32  12.32     INDVIX       0
+..     ...                 ...           ...    ...    ...    ...        ...     ...
+753  11.96 2025-10-29 15:25:00           NSE  11.96  11.96  11.96     INDVIX       0
+754  11.97 2025-10-29 15:26:00           NSE  11.97  11.96  11.96     INDVIX       0
+755  11.96 2025-10-29 15:27:00           NSE  11.97  11.95  11.97     INDVIX       0
+756  12.03 2025-10-29 15:28:00           NSE  12.04  11.96  11.96     INDVIX       0
+757  11.98 2025-10-29 15:29:00           NSE  12.03  11.98  12.02     INDVIX       0
+
+[758 rows x 8 columns]
+2025-11-02 20:00:13 | DEBUG    | data.data_loader | Calculated end_date: 2025-10-29
+2025-11-02 20:00:14 | DEBUG    | data.data_loader | Raw API data:      close            datetime exchange_code   high    low   open stock_code  volume
+0    12.21 2025-10-28 09:15:00           NSE  12.23  10.71  11.86     INDVIX       0
+1    12.23 2025-10-28 09:16:00           NSE  12.24  12.16  12.21     INDVIX       0
+2    12.18 2025-10-28 09:17:00           NSE  12.24  12.17  12.24     INDVIX       0
+3    12.31 2025-10-28 09:18:00           NSE  12.35  12.17  12.18     INDVIX       0
+4    12.42 2025-10-28 09:19:00           NSE  12.42  12.32  12.32     INDVIX       0
+..     ...                 ...           ...    ...    ...    ...        ...     ...
+753  11.96 2025-10-29 15:25:00           NSE  11.96  11.96  11.96     INDVIX       0
+754  11.97 2025-10-29 15:26:00           NSE  11.97  11.96  11.96     INDVIX       0
+755  11.96 2025-10-29 15:27:00           NSE  11.97  11.95  11.97     INDVIX       0
+756  12.03 2025-10-29 15:28:00           NSE  12.04  11.96  11.96     INDVIX       0
+757  11.98 2025-10-29 15:29:00           NSE  12.03  11.98  12.02     INDVIX       0
+
+[758 rows x 8 columns]
+2025-11-02 21:15:21 | DEBUG    | data.data_loader | Calculated end_date: 2025-10-29
+2025-11-02 21:15:24 | DEBUG    | data.data_loader | Raw API data:      close            datetime exchange_code   high    low   open stock_code  volume
+0    12.21 2025-10-28 09:15:00           NSE  12.23  10.71  11.86     INDVIX       0
+1    12.23 2025-10-28 09:16:00           NSE  12.24  12.16  12.21     INDVIX       0
+2    12.18 2025-10-28 09:17:00           NSE  12.24  12.17  12.24     INDVIX       0
+3    12.31 2025-10-28 09:18:00           NSE  12.35  12.17  12.18     INDVIX       0
+4    12.42 2025-10-28 09:19:00           NSE  12.42  12.32  12.32     INDVIX       0
+..     ...                 ...           ...    ...    ...    ...        ...     ...
+753  11.96 2025-10-29 15:25:00           NSE  11.96  11.96  11.96     INDVIX       0
+754  11.97 2025-10-29 15:26:00           NSE  11.97  11.96  11.96     INDVIX       0
+755  11.96 2025-10-29 15:27:00           NSE  11.97  11.95  11.97     INDVIX       0
+756  12.03 2025-10-29 15:28:00           NSE  12.04  11.96  11.96     INDVIX       0
+757  11.98 2025-10-29 15:29:00           NSE  12.03  11.98  12.02     INDVIX       0
+
+[758 rows x 8 columns]
+2025-11-02 21:48:59 | DEBUG    | data.data_loader | Calculated end_date: 2025-10-29
+2025-11-02 21:49:01 | DEBUG    | data.data_loader | Raw API data:      close            datetime exchange_code   high    low   open stock_code  volume
+0    12.21 2025-10-28 09:15:00           NSE  12.23  10.71  11.86     INDVIX       0
+1    12.23 2025-10-28 09:16:00           NSE  12.24  12.16  12.21     INDVIX       0
+2    12.18 2025-10-28 09:17:00           NSE  12.24  12.17  12.24     INDVIX       0
+3    12.31 2025-10-28 09:18:00           NSE  12.35  12.17  12.18     INDVIX       0
+4    12.42 2025-10-28 09:19:00           NSE  12.42  12.32  12.32     INDVIX       0
+..     ...                 ...           ...    ...    ...    ...        ...     ...
+753  11.96 2025-10-29 15:25:00           NSE  11.96  11.96  11.96     INDVIX       0
+754  11.97 2025-10-29 15:26:00           NSE  11.97  11.96  11.96     INDVIX       0
+755  11.96 2025-10-29 15:27:00           NSE  11.97  11.95  11.97     INDVIX       0
+756  12.03 2025-10-29 15:28:00           NSE  12.04  11.96  11.96     INDVIX       0
+757  11.98 2025-10-29 15:29:00           NSE  12.03  11.98  12.02     INDVIX       0
+
+[758 rows x 8 columns]
+2025-11-02 21:54:53 | DEBUG    | data.data_loader | Calculated end_date: 2025-10-29
+2025-11-02 21:54:55 | DEBUG    | data.data_loader | Raw API data:      close            datetime exchange_code   high    low   open stock_code  volume
+0    12.21 2025-10-28 09:15:00           NSE  12.23  10.71  11.86     INDVIX       0
+1    12.23 2025-10-28 09:16:00           NSE  12.24  12.16  12.21     INDVIX       0
+2    12.18 2025-10-28 09:17:00           NSE  12.24  12.17  12.24     INDVIX       0
+3    12.31 2025-10-28 09:18:00           NSE  12.35  12.17  12.18     INDVIX       0
+4    12.42 2025-10-28 09:19:00           NSE  12.42  12.32  12.32     INDVIX       0
+..     ...                 ...           ...    ...    ...    ...        ...     ...
+753  11.96 2025-10-29 15:25:00           NSE  11.96  11.96  11.96     INDVIX       0
+754  11.97 2025-10-29 15:26:00           NSE  11.97  11.96  11.96     INDVIX       0
+755  11.96 2025-10-29 15:27:00           NSE  11.97  11.95  11.97     INDVIX       0
+756  12.03 2025-10-29 15:28:00           NSE  12.04  11.96  11.96     INDVIX       0
+757  11.98 2025-10-29 15:29:00           NSE  12.03  11.98  12.02     INDVIX       0
+
+[758 rows x 8 columns]
+2025-11-02 22:00:35 | DEBUG    | data.data_loader | Calculated end_date: 2025-10-29
+2025-11-02 22:00:37 | DEBUG    | data.data_loader | Raw API data:      close            datetime exchange_code   high    low   open stock_code  volume
+0    12.21 2025-10-28 09:15:00           NSE  12.23  10.71  11.86     INDVIX       0
+1    12.23 2025-10-28 09:16:00           NSE  12.24  12.16  12.21     INDVIX       0
+2    12.18 2025-10-28 09:17:00           NSE  12.24  12.17  12.24     INDVIX       0
+3    12.31 2025-10-28 09:18:00           NSE  12.35  12.17  12.18     INDVIX       0
+4    12.42 2025-10-28 09:19:00           NSE  12.42  12.32  12.32     INDVIX       0
+..     ...                 ...           ...    ...    ...    ...        ...     ...
+753  11.96 2025-10-29 15:25:00           NSE  11.96  11.96  11.96     INDVIX       0
+754  11.97 2025-10-29 15:26:00           NSE  11.97  11.96  11.96     INDVIX       0
+755  11.96 2025-10-29 15:27:00           NSE  11.97  11.95  11.97     INDVIX       0
+756  12.03 2025-10-29 15:28:00           NSE  12.04  11.96  11.96     INDVIX       0
+757  11.98 2025-10-29 15:29:00           NSE  12.03  11.98  12.02     INDVIX       0
+
+[758 rows x 8 columns]
+2025-11-02 22:01:17 | DEBUG    | data.data_loader | Calculated end_date: 2025-10-29
+2025-11-02 22:01:18 | DEBUG    | data.data_loader | Raw API data:      close            datetime exchange_code   high    low   open stock_code  volume
+0    12.21 2025-10-28 09:15:00           NSE  12.23  10.71  11.86     INDVIX       0
+1    12.23 2025-10-28 09:16:00           NSE  12.24  12.16  12.21     INDVIX       0
+2    12.18 2025-10-28 09:17:00           NSE  12.24  12.17  12.24     INDVIX       0
+3    12.31 2025-10-28 09:18:00           NSE  12.35  12.17  12.18     INDVIX       0
+4    12.42 2025-10-28 09:19:00           NSE  12.42  12.32  12.32     INDVIX       0
+..     ...                 ...           ...    ...    ...    ...        ...     ...
+753  11.96 2025-10-29 15:25:00           NSE  11.96  11.96  11.96     INDVIX       0
+754  11.97 2025-10-29 15:26:00           NSE  11.97  11.96  11.96     INDVIX       0
+755  11.96 2025-10-29 15:27:00           NSE  11.97  11.95  11.97     INDVIX       0
+756  12.03 2025-10-29 15:28:00           NSE  12.04  11.96  11.96     INDVIX       0
+757  11.98 2025-10-29 15:29:00           NSE  12.03  11.98  12.02     INDVIX       0
+
+[758 rows x 8 columns]
+2025-11-02 22:03:11 | DEBUG    | data.data_loader | Calculated end_date: 2025-10-29
+2025-11-02 22:03:13 | DEBUG    | data.data_loader | Raw API data:      close            datetime exchange_code   high    low   open stock_code  volume
+0    12.21 2025-10-28 09:15:00           NSE  12.23  10.71  11.86     INDVIX       0
+1    12.23 2025-10-28 09:16:00           NSE  12.24  12.16  12.21     INDVIX       0
+2    12.18 2025-10-28 09:17:00           NSE  12.24  12.17  12.24     INDVIX       0
+3    12.31 2025-10-28 09:18:00           NSE  12.35  12.17  12.18     INDVIX       0
+4    12.42 2025-10-28 09:19:00           NSE  12.42  12.32  12.32     INDVIX       0
+..     ...                 ...           ...    ...    ...    ...        ...     ...
+753  11.96 2025-10-29 15:25:00           NSE  11.96  11.96  11.96     INDVIX       0
+754  11.97 2025-10-29 15:26:00           NSE  11.97  11.96  11.96     INDVIX       0
+755  11.96 2025-10-29 15:27:00           NSE  11.97  11.95  11.97     INDVIX       0
+756  12.03 2025-10-29 15:28:00           NSE  12.04  11.96  11.96     INDVIX       0
+757  11.98 2025-10-29 15:29:00           NSE  12.03  11.98  12.02     INDVIX       0
+
+[758 rows x 8 columns]
